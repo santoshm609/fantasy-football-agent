@@ -111,6 +111,12 @@ The launcher passes credentials only to the server process. Use a sandbox or OS 
 
 The current suite has **68 passing tests**, including stdio discovery and invocation. Automated tests mock ESPN HTTP responses and use synthetic data. Authenticated ESPN checks are manual.
 
+### Continuous integration
+
+The [GitHub Actions workflow](.github/workflows/ci.yml) runs on pushes to `master` or `develop` and on pull requests targeting either branch. It tests Python 3.11, 3.12, 3.13, and 3.14 on GitHub-hosted Ubuntu runners. Each job installs `.[test]` from `pyproject.toml`, uses the pip download cache, verifies the MCP SDK can be imported, and runs the full pytest suite with skip reasons shown.
+
+CI uses synthetic fixtures and mocked ESPN responses, including in the MCP stdio tests. The workflow grants read-only repository contents access and supplies no ESPN credentials.
+
 ## Limitations and roadmap
 
 **Current limitations.** ESPN's fantasy web endpoints are undocumented and may change. The server reports missing fields instead of inferring them, including unknown playoff bye counts, upstream freshness, and unavailable ranks or player eligibility. Retrieval time records when the server read the response. Individual reads can reflect different snapshots. The server only reads ESPN data.
