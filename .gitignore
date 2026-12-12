@@ -1,0 +1,24 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local credentials, client configuration, and diagnostic artifacts
+.envrc
+/.codex/
+/.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+*.log
+
+# Local editor, system, and workspace files
+/.vscode/
+.DS_Store
+/sandbox-test.txt
